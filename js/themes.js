@@ -3,6 +3,7 @@ const THEMAS = {
   kerst: 'Kerstmis',
   verjaardag: 'Verjaardag',
   getallen: 'Getallen',
+  dobbelsteen: 'Dobbelsteen',
   pasen: 'Pasen',
   halloween: 'Halloween'
 };

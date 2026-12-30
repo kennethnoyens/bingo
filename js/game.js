@@ -132,7 +132,7 @@ function controleer() {
   let mini = '';
   kaart.forEach((naam, k) => {
     const i = NAMEN.indexOf(naam), r = Math.floor(k / 4), c = k % 4;
-    mini += `<div class="mc ${g.has(naam) ? 'ja' : 'nee'} ${lijnIdx.has(k) ? 'lijn' : ''}" style="border-color:${KLEUREN[(r + c) % 3]}">${i >= 0 ? svgVan(i) : '?'}<span>${naam}</span></div>`;
+    mini += `<div class="mc ${g.has(naam) ? 'ja' : 'nee'} ${lijnIdx.has(k) ? 'lijn' : ''}" style="border-color:${KLEUREN[(r + c) % 3]}">${i >= 0 ? kaartSvgVan(i) : '?'}<span>${naam}</span></div>`;
   });
   const verdict = isBingo
     ? (kanWinnen ? '<div class="verdict win">🎉 BINGO! Klopt!</div>' : '<div class="verdict win">✓ Bingo klopt, maar deze winvorm is al gewonnen</div>')
@@ -219,7 +219,7 @@ function toonVoorbeeld(knop, id, thema) {
   knop.onclick = () => zetThema(id, thema);
   const k = thema.kleuren;
   knop.style.backgroundImage = `linear-gradient(${k['achter-1']}, ${k['achter-2']})`;
-  knop.querySelector('.voorbeeld').innerHTML = thema.symbolen.map(s => `<svg viewBox="0 0 100 100">${s.svg}</svg>`).join('');
+  knop.querySelector('.voorbeeld').innerHTML = thema.symbolen.map(s => `<svg viewBox="0 0 100 100">${s.kaartSvg || s.svg}</svg>`).join('');
 }
 // De andere thema's worden pas geladen als de kiezer voor het eerst opengaat.
 function kiesThema() {

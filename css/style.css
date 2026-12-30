@@ -73,8 +73,8 @@ h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
 .verdict.win{color:var(--accent)} .verdict.geen{color:var(--hoofd)}
 .instel label{display:flex;align-items:center;gap:1vw;font-size:2.6vh;padding:.8vh 0}
 .instel input{width:3vh;height:3vh}
-.themas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15vw,1fr));gap:1.2vw;width:86vw;padding:.6vh}
-.thema{background:var(--accent) border-box;padding:1.4vh .8vw;border:.5vh solid transparent}
+.themas{display:grid;grid-template-columns:repeat(auto-fit,minmax(13vw,1fr));gap:1.2vw;width:86vw;padding:.6vh}
+.thema{display:flex;flex-direction:column;background:var(--accent) border-box;padding:1.4vh .8vw;border:.5vh solid transparent}
 .thema b{display:block;color:#fff;font-size:min(3vh,1.8vw);margin-bottom:1vh;text-shadow:0 .2vh .5vh rgba(0,0,0,.6)}
 .thema.actief{outline:.6vh solid var(--markeer)}
 .thema:focus-visible{outline:.6vh solid var(--ink)}

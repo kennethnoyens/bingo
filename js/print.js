@@ -1,7 +1,7 @@
 // Twee kaarten per liggend A4-blad.
 // Lange titels kleiner, zodat ze tussen de twee hoektekeningen passen.
 const titelMaat = THEMA.titel.length > 10 ? 118 / THEMA.titel.length : 12.5;
-const hoek = naam => svgVan(NAMEN.indexOf(naam));
+const hoek = naam => kaartSvgVan(NAMEN.indexOf(naam));
 
 function rand() {
   let h = '';
@@ -15,7 +15,10 @@ function kaartHtml([nr, vakken]) {
   const cellen = vakken.map((naam, k) => {
     const kleur = KLEUREN[(Math.floor(k / 4) + k % 4) % 3];
     const maat = naam.length > 15 ? 'xl' : naam.length > 12 ? 'lang' : '';
-    return `<div class="vak" style="border-color:${kleur}">${svgVan(NAMEN.indexOf(naam))}<span class="${maat}">${naam}</span></div>`;
+    const i = NAMEN.indexOf(naam);
+    // Bij een eigen kaarttekening zou de naam het antwoord verklappen.
+    const tekst = SYMBOLS[i].kaartSvg ? '' : `<span class="${maat}">${naam}</span>`;
+    return `<div class="vak" style="border-color:${kleur}">${kaartSvgVan(i)}${tekst}</div>`;
   }).join('');
   const [links, rechts] = THEMA.print.hoeken;
   return `<div class="helft"><div class="kaart">${rand()}<div class="binnen">

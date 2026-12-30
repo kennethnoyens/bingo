@@ -7,6 +7,8 @@ document.title = THEMA.titel;
 for (const [naam, kleur] of Object.entries(THEMA.kleuren)) document.documentElement.style.setProperty('--' + naam, kleur);
 
 function svgVan(i) { return `<svg viewBox="0 0 100 100">${SYMBOLS[i].svg}</svg>`; }
+// Op de kaarten kan een thema een andere tekening tonen dan in het spel, bv. stippen in plaats van een getal.
+function kaartSvgVan(i) { return `<svg viewBox="0 0 100 100">${SYMBOLS[i].kaartSvg || SYMBOLS[i].svg}</svg>`; }
 
 function leesKaarten(txt) {
   const kaarten = {};
