@@ -25,10 +25,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .klein{background:#eee;color:var(--ink);font-size:2.2vh;padding:1.1vh 1.4vw}
 .klein.groen{background:var(--accent);color:#fff}
 .right{display:flex;flex-direction:column;gap:2vh;min-height:0}
-.menu{padding:2vh 1.6vw;display:grid;grid-auto-flow:column;gap:min(1vh,.5vw)}
-.menu button{display:flex;align-items:center;justify-content:center;gap:.5vw;font-size:min(1.7vh,.9vw);line-height:1.1;padding:.6vh .3vw;text-align:left}
+.menu{padding:2vh 1.6vw;display:flex;gap:min(1vh,.6vw)}
+.menu button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:.4em;font-size:min(2vh,.98vw);line-height:1.2;padding:.55em .5em;white-space:nowrap}
 .menu button[hidden]{display:none}
-.menu span{font-size:min(2.4vh,1.2vw);line-height:1}
+.menu svg{flex:none;width:1.4em;height:1.4em;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Tekst blijft leesbaar voor schermlezers, ook als enkel het icoon te zien is */
+.menu .icoon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1200px){
+  .menu button{flex:1 1 0;font-size:max(14px,min(2vh,2.5vw));padding:.55em 0}
+  .menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 .bord{padding:2vh 1.6vw;flex:1;min-height:0;display:flex;flex-direction:column}
 h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
 .raster{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1vh}
