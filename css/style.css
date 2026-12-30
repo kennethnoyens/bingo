@@ -8,7 +8,7 @@ body{background:radial-gradient(circle at 30% 20%,var(--achter-1) 0,var(--achter
 .app{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2vh;padding:2.2vh 2.2vw}
 .panel{background:#fff;border-radius:3vh;box-shadow:0 1vh 3vh rgba(0,0,0,.3);border:.7vh solid #fff;outline:.5vh dashed var(--accent);outline-offset:-1.5vh}
 .left{display:flex;flex-direction:column;align-items:center;padding:2.5vh 2vw;min-height:0}
-h1{margin:0;font-size:7.5vh;font-weight:700;color:var(--hoofd);letter-spacing:.4vh;line-height:1}
+h1{margin:0;font-size:min(7.5vh,4.3vw);font-weight:700;color:var(--hoofd);letter-spacing:.4vh;line-height:1}
 .teller{font-size:2.6vh;color:var(--accent);font-weight:600;margin:.6vh 0 0}
 .huidig{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
 .huidig .kader{width:min(46vh,90%);aspect-ratio:1;border:1.4vh solid var(--accent);border-radius:4vh;display:flex;align-items:center;justify-content:center;background:#fffaf0;position:relative}
@@ -25,6 +25,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .klein{background:#eee;color:var(--ink);font-size:2.2vh;padding:1.1vh 1.4vw}
 .klein.groen{background:var(--accent);color:#fff}
 .right{display:flex;flex-direction:column;gap:2vh;min-height:0}
+.menu{padding:2vh 1.6vw;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vh}
+.menu button{display:flex;align-items:center;justify-content:center;gap:.5vw;font-size:min(1.7vh,1vw);line-height:1.1;padding:.6vh .3vw;text-align:left}
+.menu span{font-size:min(2.4vh,1.4vw);line-height:1}
 .bord{padding:2vh 1.6vw;flex:1;min-height:0;display:flex;flex-direction:column}
 h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
 .raster{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(0,1fr);gap:1vh}
@@ -43,8 +46,6 @@ h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
 .wv b{display:block;font-size:2.1vh}
 .wv.uit{opacity:.35}
 .wv.gewonnen{background:#fff4d1;border:.3vh solid var(--markeer)}
-.hoek{position:fixed;top:1.2vh;right:1.2vw;display:flex;gap:.6vw;z-index:3}
-.hoek button{background:rgba(255,255,255,.9);font-size:2vh;padding:.8vh 1vw}
 /* modals */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
 .modal.open{display:flex}
