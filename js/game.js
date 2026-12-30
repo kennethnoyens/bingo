@@ -153,6 +153,26 @@ function ken(vorm, nr) {
     setTimeout(() => toast('Alle winvormen zijn gewonnen! Je kan gerust verder spelen.'), 2600);
 }
 
+// ---- afdrukken ----
+function kiesAfdruk() {
+  const veld = document.getElementById('afdrukAantal');
+  veld.max = AANTAL;
+  if (!veld.value) veld.value = Math.min(30, AANTAL);
+  document.getElementById('afdrukUitleg').textContent = `Willekeurig gekozen uit de ${AANTAL} kaarten van dit thema. Er passen twee kaarten op een blad.`;
+  openModal('afdruk');
+  veld.select();
+}
+// Kiest enkel uit de bestaande kaarten, zodat elk afgedrukt nummer gecontroleerd kan worden.
+// De nummers staan in het adres: herladen van de afdrukpagina geeft dezelfde kaarten.
+function drukAf() {
+  const over = Object.keys(KAARTEN), gekozen = [];
+  const aantal = Math.min(parseInt(document.getElementById('afdrukAantal').value, 10), over.length);
+  while (gekozen.length < aantal) gekozen.push(...over.splice(Math.floor(Math.random() * over.length), 1));
+  gekozen.sort((a, b) => a - b);
+  window.open(`print.html?thema=${THEMA_ID}&kaarten=${gekozen.join(',')}`);
+  sluit('afdruk');
+}
+
 // ---- hulpjes ----
 function openModal(id) { document.getElementById('m-' + id).classList.add('open'); }
 function sluit(id) { document.getElementById('m-' + id).classList.remove('open'); }
@@ -163,7 +183,7 @@ function fullscreen() {
 let toastT;
 function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => e.style.display = 'none', 2500); }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { sluit('check'); sluit('instel'); sluit('thema'); return; }
+  if (e.key === 'Escape') { sluit('check'); sluit('instel'); sluit('thema'); sluit('afdruk'); return; }
   if (e.target.tagName === 'INPUT') return;
   if (document.querySelector('.modal.open')) return;
   if (e.code === 'Space') { e.preventDefault(); trek(); }

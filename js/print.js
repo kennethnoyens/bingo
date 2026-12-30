@@ -29,7 +29,11 @@ function kaartHtml([nr, vakken]) {
   </div></div></div>`;
 }
 
-const kaarten = Object.entries(KAARTEN);
+// ?kaarten=3,7,12 toont enkel die kaartnummers; zonder (geldige) nummers komen alle kaarten.
+const gevraagd = (new URLSearchParams(location.search).get('kaarten') || '').split(',');
+const alleKaarten = Object.entries(KAARTEN);
+const gekozen = alleKaarten.filter(([nr]) => gevraagd.includes(nr));
+const kaarten = gekozen.length ? gekozen : alleKaarten;
 let bladen = '';
 for (let i = 0; i < kaarten.length; i += 2) bladen += `<section class="blad">${kaarten.slice(i, i + 2).map(kaartHtml).join('')}</section>`;
 document.getElementById('bladen').innerHTML = bladen;
