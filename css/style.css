@@ -25,15 +25,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .klein{background:#eee;color:var(--ink);font-size:2.2vh;padding:1.1vh 1.4vw}
 .klein.groen{background:var(--accent);color:#fff}
 .right{display:flex;flex-direction:column;gap:2vh;min-height:0}
-.menu{padding:2vh 1.6vw;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vh}
-.menu button{display:flex;align-items:center;justify-content:center;gap:.5vw;font-size:min(1.7vh,1vw);line-height:1.1;padding:.6vh .3vw;text-align:left}
-.menu span{font-size:min(2.4vh,1.4vw);line-height:1}
+.menu{padding:2vh 1.6vw;display:grid;grid-auto-flow:column;gap:min(1vh,.5vw)}
+.menu button{display:flex;align-items:center;justify-content:center;gap:.5vw;font-size:min(1.7vh,.9vw);line-height:1.1;padding:.6vh .3vw;text-align:left}
+.menu button[hidden]{display:none}
+.menu span{font-size:min(2.4vh,1.2vw);line-height:1}
 .bord{padding:2vh 1.6vw;flex:1;min-height:0;display:flex;flex-direction:column}
 h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
-.raster{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(0,1fr);gap:1vh}
-.vak{position:relative;border-radius:1.6vh;border:.5vh solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.4vh;min-height:0;background:#fafafa}
+.raster{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1vh}
+.vak{container-type:inline-size;position:relative;border-radius:1.6vh;border:.5vh solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.4vh;min-height:0;background:#fafafa}
 .vak svg{width:100%;flex:1;min-height:0;opacity:.13;filter:grayscale(1)}
-.vak span{font-size:1.45vh;color:#bbb;text-align:center;line-height:1.1;white-space:nowrap}
+.vak span{font-size:min(1.45vh,calc(185cqw / var(--letters)));color:#bbb;text-align:center;line-height:1.1;white-space:nowrap}
 .vak.ja{border-color:var(--accent);background:var(--accent-licht)}
 .vak.ja svg{opacity:1;filter:none} .vak.ja span{color:var(--ink)}
 .vak.laatst{border-color:var(--hoofd);background:var(--hoofd-licht);box-shadow:0 0 0 .4vh var(--markeer)}
@@ -66,8 +67,13 @@ h2{margin:0 0 1vh;font-size:3.2vh;color:var(--accent)}
 .verdict.win{color:var(--accent)} .verdict.geen{color:var(--hoofd)}
 .instel label{display:flex;align-items:center;gap:1vw;font-size:2.6vh;padding:.8vh 0}
 .instel input{width:3vh;height:3vh}
-.instel [hidden]{display:none}
-.instel select{font-family:inherit;font-size:2.4vh;padding:.6vh 1vh;border-radius:1vh}
+.themas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15vw,1fr));gap:1.2vw;width:86vw;padding:.6vh}
+.thema{background:var(--accent) border-box;padding:1.4vh .8vw;border:.5vh solid transparent}
+.thema b{display:block;color:#fff;font-size:min(3vh,1.8vw);margin-bottom:1vh;text-shadow:0 .2vh .5vh rgba(0,0,0,.6)}
+.thema.actief{outline:.6vh solid var(--markeer)}
+.thema:focus-visible{outline:.6vh solid var(--ink)}
+.voorbeeld{display:grid;grid-template-columns:repeat(6,1fr);gap:.3vw;background:#fff;border-radius:1.2vh;padding:.6vw}
+.voorbeeld svg{display:block;width:100%}
 .toon{font-size:2vh;color:#666;margin:.4vh 0 1.4vh}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
 .toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);background:var(--ink);color:#fff;padding:1.5vh 2.5vw;border-radius:2vh;font-size:2.6vh;z-index:30;display:none}

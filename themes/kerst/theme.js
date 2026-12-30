@@ -1,4 +1,4 @@
-const THEMA = {
+var THEMA = {
   titel: 'Kerstbingo',
   groet: 'Vrolijk kerstfeest!',
   opslag: 'kerstbingo-noyens-v2',   // sleutel waaronder het lopende spel bewaard wordt; uniek per thema

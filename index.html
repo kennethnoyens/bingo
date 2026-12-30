@@ -26,6 +26,7 @@
       <button class="klein" onclick="nieuwSpel()"><span>🔄</span>Nieuw spel</button>
       <button class="klein" id="undoBtn" onclick="ongedaan()" title="Laatste trekking ongedaan maken"><span>↶</span>Ongedaan maken</button>
       <button class="klein" onclick="window.open('print.html?thema='+THEMA_ID)"><span>🖨</span>Kaarten afdrukken</button>
+      <button class="klein" id="themaBtn" onclick="kiesThema()"><span>🎨</span>Thema</button>
       <button class="klein" onclick="openModal('instel')"><span>⚙️</span>Instellingen</button>
       <button class="klein" onclick="fullscreen()" title="Volledig scherm (F)"><span>⛶</span>Volledig scherm</button>
     </div>
@@ -49,7 +50,6 @@
 <div class="modal" id="m-instel" onclick="if(event.target===this)sluit('instel')">
   <div class="doos instel">
     <h3>Instellingen</h3>
-    <label id="themaRij" hidden>Thema <select id="themaKeuze" onchange="location.search='?thema='+this.value"></select></label>
     <b style="font-size:2.6vh">Welke winvormen spelen mee?</b>
     <div id="wvKeuze"></div>
     <hr>
@@ -58,6 +58,12 @@
     <hr>
     <div class="toon">Sneltoetsen: <b>spatie</b> = trekken, <b>F</b> = volledig scherm, <b>C</b> = naar kaartnummer, <b>Esc</b> = venster sluiten.</div>
     <button class="klein groen" onclick="sluit('instel')">Klaar</button>
+  </div>
+</div>
+<div class="modal" id="m-thema" onclick="if(event.target===this)sluit('thema')">
+  <div class="doos">
+    <h3>Kies een thema</h3>
+    <div class="themas" id="themas"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>

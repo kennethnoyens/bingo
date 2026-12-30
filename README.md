@@ -8,7 +8,7 @@ Open `index.html` in a browser to play, no install or server needed. Share the w
 
 To print cards, click Kaarten afdrukken (or open `print.html`) and choose A4 landscape. Each theme also has a ready-made PDF: `themes/<id>/kaarten.pdf`.
 
-Themes: Christmas (`kerst`), birthday (`verjaardag`), numbers 1 to 36 (`getallen`), Easter (`pasen`) and Halloween (`halloween`). Pick one in Instellingen > Thema, or open `index.html?thema=<id>`.
+Themes: Christmas (`kerst`), birthday (`verjaardag`), numbers 1 to 36 (`getallen`), Easter (`pasen`) and Halloween (`halloween`). The game asks which one to use when you open it in a new tab. Switch later with the Thema button, or skip the question by opening `index.html?thema=<id>`.
 
 ## Adding a theme
 

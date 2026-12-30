@@ -30,7 +30,7 @@ function render() {
   SYMBOLS.forEach((s, i) => {
     const pos = state.getrokken.indexOf(i);
     const cls = pos < 0 ? '' : (pos === n - 1 ? 'ja laatst' : 'ja');
-    h += `<div class="vak ${cls}">${pos >= 0 ? `<div class="nr">${pos + 1}</div>` : ''}${svgVan(i)}<span>${s.name}</span></div>`;
+    h += `<div class="vak ${cls}">${pos >= 0 ? `<div class="nr">${pos + 1}</div>` : ''}${svgVan(i)}<span style="--letters:${s.name.length}">${s.name}</span></div>`;
   });
   document.getElementById('raster').innerHTML = h;
   // winvormen overzicht
@@ -158,7 +158,7 @@ function fullscreen() {
 let toastT;
 function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => e.style.display = 'none', 2500); }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { sluit('check'); sluit('instel'); return; }
+  if (e.key === 'Escape') { sluit('check'); sluit('instel'); sluit('thema'); return; }
   if (e.target.tagName === 'INPUT') return;
   if (document.querySelector('.modal.open')) return;
   if (e.code === 'Space') { e.preventDefault(); trek(); }
@@ -208,8 +208,43 @@ function confetti() {
 // ---- themakeuze (alleen zichtbaar als er meer dan één thema is) ----
 document.getElementById('kop').textContent = THEMA.titel.toUpperCase();
 document.getElementById('bordKop').textContent = `Getrokken ${WOORDEN}`;
-document.getElementById('themaKeuze').innerHTML = Object.entries(THEMAS).map(([id, naam]) =>
-  `<option value="${id}" ${id === THEMA_ID ? 'selected' : ''}>${naam}</option>`).join('');
-document.getElementById('themaRij').hidden = Object.keys(THEMAS).length < 2;
+document.getElementById('themaBtn').hidden = Object.keys(THEMAS).length < 2;
+
+function toonVoorbeeld(knop, thema) {
+  const k = thema.kleuren;
+  knop.style.backgroundImage = `linear-gradient(${k['achter-1']}, ${k['achter-2']})`;
+  knop.querySelector('.voorbeeld').innerHTML = thema.symbolen.map(s => `<svg viewBox="0 0 100 100">${s.svg}</svg>`).join('');
+}
+// De andere thema's worden pas geladen als de kiezer voor het eerst opengaat.
+function kiesThema() {
+  const lijst = document.getElementById('themas');
+  if (!lijst.children.length) {
+    const huidig = THEMA;
+    for (const [id, naam] of Object.entries(THEMAS)) {
+      const knop = document.createElement('button');
+      knop.className = 'thema' + (id === THEMA_ID ? ' actief' : '');
+      knop.innerHTML = `<b>${naam}</b><div class="voorbeeld"></div>`;
+      knop.onclick = () => zetThema(id);
+      lijst.append(knop);
+      if (id === THEMA_ID) { toonVoorbeeld(knop, huidig); continue; }
+      const script = document.createElement('script');
+      script.src = `themes/${id}/theme.js`;
+      // Elk themabestand overschrijft THEMA: zet meteen het thema van dit spel terug.
+      script.onload = () => { const geladen = THEMA; THEMA = huidig; toonVoorbeeld(knop, geladen); };
+      document.head.append(script);
+    }
+  }
+  openModal('thema');
+  lijst.querySelector('.actief').focus();
+}
+function zetThema(id) {
+  if (id === THEMA_ID) { sluit('thema'); return; }
+  try { onthoudThema(id); location.href = location.pathname; }
+  catch (e) { location.search = '?thema=' + id; }
+}
 
 render();
+if (NIEUW_TABBLAD && Object.keys(THEMAS).length > 1) {
+  onthoudThema(THEMA_ID);  // één keer per tabblad, niet bij elke herlading
+  kiesThema();
+}
