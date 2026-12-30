@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+<div class="hoek">
+  <button onclick="openModal('instel')" title="Instellingen">⚙️ Instellingen</button>
+  <button onclick="fullscreen()" title="Volledig scherm (F)">⛶ Volledig scherm</button>
+</div>
+<div class="app">
+  <section class="panel left">
+    <h1 id="kop"></h1>
+    <div class="teller" id="teller"></div>
+    <div class="huidig">
+      <div class="kader" id="kader"></div>
+      <div class="naam" id="naam"></div>
+    </div>
+    <div class="knoppen">
+      <button class="groot" id="trekBtn" onclick="trek()"></button>
+    </div>
+    <div class="knoppen" style="margin-top:1.4vh">
+      <button class="klein" id="undoBtn" onclick="ongedaan()">↶ Laatste trekking ongedaan maken</button>
+      <button class="klein" onclick="nieuwSpel()">🔄 Nieuw spel</button>
+    </div>
+  </section>
+  <section class="right">
+    <div class="panel bord">
+      <h2 id="bordKop"></h2>
+      <div class="raster" id="raster"></div>
+    </div>
+    <div class="panel controle">
+      <h2>Bingo? Controleer een kaart</h2>
+      <div class="rij">
+        <span style="font-size:2.6vh">Kaartnummer:</span>
+        <input id="kaartnr" type="number" min="1" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.stopPropagation();controleer()}">
+        <button class="klein groen" onclick="controleer()">✔ Controleer</button>
+      </div>
+      <div class="winnaars" id="winnaars"></div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="m-check" onclick="if(event.target===this)sluit('check')"><div class="doos" id="checkInhoud"></div></div>
+<div class="modal" id="m-instel" onclick="if(event.target===this)sluit('instel')">
+  <div class="doos instel">
+    <h3>Instellingen</h3>
+    <label id="themaRij" hidden>Thema <select id="themaKeuze" onchange="location.search='?thema='+this.value"></select></label>
+    <b style="font-size:2.6vh">Welke winvormen spelen mee?</b>
+    <div id="wvKeuze"></div>
+    <hr>
+    <label><input type="checkbox" id="eenmaal" onchange="state.eenmaal=this.checked;bewaar();render()"> Elke winvorm kan maar één keer gewonnen worden</label>
+    <div class="toon">Uit = een winvorm mag meerdere keren toegekend worden. Je kan altijd verder trekken (doorspelen), ook na een bingo.</div>
+    <hr>
+    <div class="toon">Sneltoetsen: <b>spatie</b> = trekken, <b>F</b> = volledig scherm, <b>C</b> = naar kaartnummer, <b>Esc</b> = venster sluiten.</div>
+    <button class="klein groen" onclick="sluit('instel')">Klaar</button>
+    <button class="klein" onclick="window.open('print.html?thema='+THEMA_ID)">🖨 Kaarten afdrukken</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/themes.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

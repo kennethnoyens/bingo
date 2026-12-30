@@ -1,0 +1,24 @@
+@font-face{font-family:'Fredoka';src:url('../fonts/Fredoka.ttf') format('truetype');font-weight:300 700;}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:'Fredoka',sans-serif;color:#2b2b2b}
+.blad{width:297mm;height:209.5mm;display:flex;break-after:page;overflow:hidden}
+.blad:last-child{break-after:auto}
+.helft{width:50%;padding:6mm}
+.helft:first-child{border-right:.3mm dashed #bbb}
+.kaart{position:relative;height:100%;background:var(--hoofd);border-radius:6mm;padding:6mm}
+.binnen{height:100%;background:#fff;border-radius:4mm;padding:4mm 5mm;display:flex;flex-direction:column;align-items:center}
+.rand{position:absolute;color:#fff;font-size:3mm;line-height:1;transform:translate(-50%,-50%)}
+.titel{display:flex;align-items:center;justify-content:space-between;width:100%}
+.titel svg{width:13mm;height:13mm}
+h1{margin:0;font-size:12.5mm;line-height:1;font-weight:700;color:var(--hoofd);letter-spacing:.5mm}
+.nr{background:var(--accent);color:#fff;font-weight:600;font-size:4.6mm;border-radius:5mm;padding:1mm 5mm;margin:1mm 0 3mm}
+.vakken{flex:1;min-height:0;width:100%;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:1.6mm}
+.vak{border:1.1mm solid;border-radius:3mm;display:flex;flex-direction:column;align-items:center;gap:1mm;min-height:0;padding:1mm 0 1.5mm}
+.vak svg{flex:1;min-height:0;width:100%}
+.vak span{font-weight:500;font-size:3.4mm;line-height:4mm;white-space:nowrap}
+.vak span.lang{font-size:2.8mm}
+.vak span.xl{font-size:2.4mm}
+.groet{color:var(--accent);font-weight:600;font-size:6mm;line-height:1;margin-top:4mm}
+@media screen{body{background:#ddd}.blad{background:#fff;margin:5mm auto}#druk{position:fixed;top:10px;right:10px;z-index:1;font:600 16px 'Fredoka',sans-serif;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}}
+@media print{#druk{display:none}}
