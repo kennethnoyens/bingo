@@ -10,9 +10,15 @@ const SLEUTEL = THEMA.opslag;
 function nieuweStaat() {
   return {getrokken: [], actief: {hor: true, ver: true, dia: true, vol: true}, eenmaal: true, winnaars: []};
 }
-let state;
-try { state = JSON.parse(localStorage.getItem(SLEUTEL)) || nieuweStaat(); } catch (e) { state = nieuweStaat(); }
-function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(state)); } catch (e) {} }
+function leesStaat(sleutel) {
+  try { return JSON.parse(localStorage.getItem(sleutel)) || nieuweStaat(); } catch (e) { return nieuweStaat(); }
+}
+function schrijfStaat(sleutel, s) { try { localStorage.setItem(sleutel, JSON.stringify(s)); } catch (e) {} }
+// Nieuw spel, maar met dezelfde instellingen.
+function gewist(s) { return Object.assign(nieuweStaat(), {actief: s.actief, eenmaal: s.eenmaal}); }
+const isBegonnen = s => s.getrokken.length > 0 || s.winnaars.length > 0;
+let state = leesStaat(SLEUTEL);
+function bewaar() { schrijfStaat(SLEUTEL, state); }
 
 // ---- weergave ----
 const [WOORD, WOORDEN] = THEMA.woord || ['symbool', 'symbolen'];
@@ -80,8 +86,7 @@ function ongedaan() {
 function nieuwSpel() {
   if (bezig) return;
   if (!confirm(`Nieuw spel starten? Alle getrokken ${WOORDEN} en winnaars worden gewist.`)) return;
-  const keep = {actief: state.actief, eenmaal: state.eenmaal};
-  state = Object.assign(nieuweStaat(), keep); bewaar(); render();
+  state = gewist(state); bewaar(); render();
 }
 
 // ---- controle ----
@@ -210,7 +215,8 @@ document.getElementById('kop').textContent = THEMA.titel.toUpperCase();
 document.getElementById('bordKop').textContent = `Getrokken ${WOORDEN}`;
 document.getElementById('themaBtn').hidden = Object.keys(THEMAS).length < 2;
 
-function toonVoorbeeld(knop, thema) {
+function toonVoorbeeld(knop, id, thema) {
+  knop.onclick = () => zetThema(id, thema);
   const k = thema.kleuren;
   knop.style.backgroundImage = `linear-gradient(${k['achter-1']}, ${k['achter-2']})`;
   knop.querySelector('.voorbeeld').innerHTML = thema.symbolen.map(s => `<svg viewBox="0 0 100 100">${s.svg}</svg>`).join('');
@@ -224,21 +230,27 @@ function kiesThema() {
       const knop = document.createElement('button');
       knop.className = 'thema' + (id === THEMA_ID ? ' actief' : '');
       knop.innerHTML = `<b>${naam}</b><div class="voorbeeld"></div>`;
-      knop.onclick = () => zetThema(id);
       lijst.append(knop);
-      if (id === THEMA_ID) { toonVoorbeeld(knop, huidig); continue; }
+      if (id === THEMA_ID) { toonVoorbeeld(knop, id, huidig); continue; }
       const script = document.createElement('script');
       script.src = `themes/${id}/theme.js`;
       // Elk themabestand overschrijft THEMA: zet meteen het thema van dit spel terug.
-      script.onload = () => { const geladen = THEMA; THEMA = huidig; toonVoorbeeld(knop, geladen); };
+      script.onload = () => { const geladen = THEMA; THEMA = huidig; toonVoorbeeld(knop, id, geladen); };
       document.head.append(script);
     }
   }
   openModal('thema');
   lijst.querySelector('.actief').focus();
 }
-function zetThema(id) {
+// Een ander thema begint altijd met een nieuw spel; ook een oud spel van dat thema wordt gewist.
+function zetThema(id, thema) {
   if (id === THEMA_ID) { sluit('thema'); return; }
+  if (bezig) return;
+  const ander = leesStaat(thema.opslag);
+  const lopend = [[THEMA_ID, state], [id, ander]].filter(([, s]) => isBegonnen(s)).map(([t]) => THEMAS[t]);
+  if (lopend.length && !confirm(`Let op: er is nog een spel bezig (${lopend.join(' en ')}).\n\nAls je naar ${THEMAS[id]} overschakelt, begint een nieuw spel. Alle getrokken symbolen en winnaars worden gewist.`)) return;
+  state = gewist(state); bewaar();
+  schrijfStaat(thema.opslag, gewist(ander));
   try { onthoudThema(id); location.href = location.pathname; }
   catch (e) { location.search = '?thema=' + id; }
 }
