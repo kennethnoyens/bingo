@@ -81,7 +81,12 @@ function ongedaan() {
   if (bezig || !state.getrokken.length) return;
   const laatste = NAMEN[state.getrokken[state.getrokken.length - 1]];
   if (!confirm(`Laatste trekking (${laatste}) ongedaan maken?`)) return;
-  state.getrokken.pop(); bewaar(); render();
+  state.getrokken.pop();
+  // Een winvorm die door deze stap niet meer volledig is, is ook niet meer gewonnen.
+  const vervallen = state.winnaars.filter(w => !lijnenVan(KAARTEN[w.kaart]).res[w.vorm].length);
+  state.winnaars = state.winnaars.filter(w => !vervallen.includes(w));
+  bewaar(); render();
+  if (vervallen.length) toast(`Niet meer gewonnen: ${vervallen.map(w => `${WINVORMEN.find(v => v.id === w.vorm).naam} (kaart ${w.kaart})`).join(', ')}`);
 }
 function nieuwSpel() {
   if (bezig) return;
@@ -175,7 +180,8 @@ function drukAf() {
 
 // ---- hulpjes ----
 function openModal(id) { document.getElementById('m-' + id).classList.add('open'); }
-function sluit(id) { document.getElementById('m-' + id).classList.remove('open'); }
+// Laat ook het invulveld los, anders werken de sneltoetsen (spatie = trekken) niet meer.
+function sluit(id) { document.getElementById('m-' + id).classList.remove('open'); document.activeElement?.blur(); }
 function fullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
   else document.exitFullscreen();
@@ -184,11 +190,11 @@ let toastT;
 function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => e.style.display = 'none', 2500); }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { sluit('check'); sluit('instel'); sluit('thema'); sluit('afdruk'); return; }
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.querySelector('.modal.open')) return;
   if (e.code === 'Space') { e.preventDefault(); trek(); }
   else if (e.key === 'f' || e.key === 'F') fullscreen();
-  else if (e.key === 'c' || e.key === 'C') { e.preventDefault(); document.getElementById('kaartnr').focus(); }
+  else if (e.key === 'c' || e.key === 'C') { e.preventDefault(); document.getElementById('kaartnr').select(); }
 });
 
 // ---- achtergrondeffect ----
